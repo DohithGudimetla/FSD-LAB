@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QuizVerse — A stunning, fast-paced quiz app with timers, score tracking, leaderboard, and random question generation.">
+  <title>QuizVerse — Ultimate Quiz Challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Animated Background Particles -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ============ START SCREEN ============ -->
+  <section id="start-screen" class="screen active">
+    <div class="glass-card start-card">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <span class="logo-bolt">⚡</span>
+        </div>
+        <h1 class="logo-text">Quiz<span class="accent">Verse</span></h1>
+        <p class="tagline">Test your knowledge. Beat the clock. Top the leaderboard.</p>
+      </div>
+
+      <div class="form-group">
+        <label for="username-input">Your Name</label>
+        <input type="text" id="username-input" placeholder="Enter your name..." maxlength="20" autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <div class="select-grid" id="category-select">
+          <button class="select-btn active" data-value="all">🌍 All</button>
+          <button class="select-btn" data-value="science">🔬 Science</button>
+          <button class="select-btn" data-value="tech">💻 Tech</button>
+          <button class="select-btn" data-value="history">📜 History</button>
+          <button class="select-btn" data-value="sports">⚽ Sports</button>
+          <button class="select-btn" data-value="general">🧠 General</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Difficulty</label>
+        <div class="select-grid difficulty-grid" id="difficulty-select">
+          <button class="select-btn active" data-value="all">🎯 All</button>
+          <button class="select-btn" data-value="easy">🟢 Easy</button>
+          <button class="select-btn" data-value="medium">🟡 Medium</button>
+          <button class="select-btn" data-value="hard">🔴 Hard</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Questions</label>
+        <div class="select-grid difficulty-grid" id="count-select">
+          <button class="select-btn" data-value="5">5</button>
+          <button class="select-btn active" data-value="10">10</button>
+          <button class="select-btn" data-value="15">15</button>
+          <button class="select-btn" data-value="20">20</button>
+        </div>
+      </div>
+
+      <button id="start-btn" class="primary-btn">
+        <span>Start Quiz</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+
+      <button id="show-leaderboard-btn" class="secondary-btn">
+        🏆 Leaderboard
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ SCREEN ============ -->
+  <section id="quiz-screen" class="screen">
+    <div class="quiz-header">
+      <div class="quiz-meta">
+        <div class="meta-item" id="question-counter">
+          <span class="meta-label">Question</span>
+          <span class="meta-value"><span id="current-q">1</span>/<span id="total-q">10</span></span>
+        </div>
+        <div class="meta-item" id="score-display">
+          <span class="meta-label">Score</span>
+          <span class="meta-value" id="live-score">0</span>
+        </div>
+        <div class="meta-item" id="streak-display">
+          <span class="meta-label">Streak</span>
+          <span class="meta-value">🔥 <span id="live-streak">0</span></span>
+        </div>
+      </div>
+      <div class="timer-container">
+        <div class="timer-bar" id="timer-bar"></div>
+      </div>
+      <div class="timer-text" id="timer-text">15</div>
+    </div>
+
+    <div class="glass-card quiz-card">
+      <div class="question-category" id="q-category">Science</div>
+      <h2 class="question-text" id="question-text">Loading question...</h2>
+      <div class="options-grid" id="options-grid">
+        <button class="option-btn" data-index="0"></button>
+        <button class="option-btn" data-index="1"></button>
+        <button class="option-btn" data-index="2"></button>
+        <button class="option-btn" data-index="3"></button>
+      </div>
+      <div class="question-feedback" id="question-feedback"></div>
+    </div>
+
+    <div class="progress-dots" id="progress-dots"></div>
+  </section>
+
+  <!-- ============ RESULT SCREEN ============ -->
+  <section id="result-screen" class="screen">
+    <div class="glass-card result-card">
+      <div class="result-emoji" id="result-emoji">🏆</div>
+      <h2 class="result-title" id="result-title">Amazing!</h2>
+      <p class="result-subtitle" id="result-subtitle">You crushed it!</p>
+
+      <div class="result-score-ring">
+        <svg viewBox="0 0 120 120" class="score-ring-svg">
+          <circle cx="60" cy="60" r="52" class="ring-bg"/>
+          <circle cx="60" cy="60" r="52" class="ring-fill" id="score-ring-fill"/>
+        </svg>
+        <div class="ring-center">
+          <span class="ring-score" id="final-score">0</span>
+          <span class="ring-label">points</span>
+        </div>
+      </div>
+
+      <div class="result-stats">
+        <div class="stat-item correct">
+          <span class="stat-icon">✅</span>
+          <span class="stat-value" id="stat-correct">0</span>
+          <span class="stat-label">Correct</span>
+        </div>
+        <div class="stat-item wrong">
+          <span class="stat-icon">❌</span>
+          <span class="stat-value" id="stat-wrong">0</span>
+          <span class="stat-label">Wrong</span>
+        </div>
+        <div class="stat-item skipped">
+          <span class="stat-icon">⏭️</span>
+          <span class="stat-value" id="stat-skipped">0</span>
+          <span class="stat-label">Skipped</span>
+        </div>
+        <div class="stat-item time">
+          <span class="stat-icon">⏱️</span>
+          <span class="stat-value" id="stat-time">0s</span>
+          <span class="stat-label">Avg Time</span>
+        </div>
+      </div>
+
+      <div class="result-streak" id="result-streak">
+        🔥 Best Streak: <strong id="best-streak">0</strong>
+      </div>
+
+      <div class="result-actions">
+        <button id="play-again-btn" class="primary-btn">
+          <span>Play Again</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+        </button>
+        <button id="result-leaderboard-btn" class="secondary-btn">🏆 Leaderboard</button>
+        <button id="result-home-btn" class="ghost-btn">🏠 Home</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LEADERBOARD SCREEN ============ -->
+  <section id="leaderboard-screen" class="screen">
+    <div class="glass-card leaderboard-card">
+      <div class="leaderboard-header">
+        <h2>🏆 Leaderboard</h2>
+        <p class="leaderboard-subtitle">Top Players</p>
+      </div>
+
+      <div class="leaderboard-list" id="leaderboard-list">
+        <!-- Dynamically populated -->
+      </div>
+
+      <div class="leaderboard-empty" id="leaderboard-empty">
+        <span class="empty-icon">🎮</span>
+        <p>No scores yet. Be the first to play!</p>
+      </div>
+
+      <div class="leaderboard-actions">
+        <button id="lb-home-btn" class="primary-btn">
+          <span>Back to Home</span>
+        </button>
+        <button id="clear-lb-btn" class="ghost-btn danger">🗑️ Clear Scores</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
